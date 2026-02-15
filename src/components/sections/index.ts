@@ -1,0 +1,10 @@
+export { HeroSection } from './HeroSection';
+export { PopularDestinationsSection } from './PopularDestinationsSection';
+export { HoweSIMWorksSection } from './HoweSIMWorksSection';
+export { DeviceCompatibilitySection } from './DeviceCompatibilitySection';
+export { WhySimsferSection } from './WhySimsferSection';
+export { SecuritySection } from './SecuritySection';
+export { GlobalMapSection } from './GlobalMapSection';
+export { TestimonialsSection } from './TestimonialsSection';
+export { CTABanner } from './CTABanner';
+export { Footer } from './Footer';
