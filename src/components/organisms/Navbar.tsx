@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import { useNavbarShrunk } from '../../hooks/useScrollPosition';
@@ -49,13 +49,21 @@ export function Navbar() {
 
         <nav className="hidden md:flex items-center gap-8" aria-label="Main">
           {navLinks.map((link) => (
-            <a
+            <motion.a
               key={link.label}
               href={link.href}
-              className="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
+              whileHover={{ y: -2 }}
+              whileTap={{ y: 0 }}
+              className="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors relative"
             >
               {link.label}
-            </a>
+              <motion.span
+                className="absolute bottom-0 left-0 right-0 h-0.5 bg-cyan-600 dark:bg-cyan-400"
+                initial={{ scaleX: 0 }}
+                whileHover={{ scaleX: 1 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+              />
+            </motion.a>
           ))}
         </nav>
 
@@ -86,35 +94,38 @@ export function Navbar() {
         </div>
       </div>
 
-      {mobileOpen && (
-        <motion.div
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: 'auto' }}
-          exit={{ opacity: 0, height: 0 }}
-          className="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur"
-        >
-          <nav className="flex flex-col gap-1 px-4 py-4" aria-label="Mobile">
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className="py-2 text-slate-700 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400"
-                onClick={() => setMobileOpen(false)}
-              >
-                {link.label}
-              </a>
-            ))}
-            <div className="mt-4 flex flex-col gap-2">
-              <Button variant="ghost" fullWidth onClick={() => setMobileOpen(false)}>
-                Log in
-              </Button>
-              <Button variant="primary" fullWidth onClick={() => setMobileOpen(false)}>
-                Get eSIM
-              </Button>
-            </div>
-          </nav>
-        </motion.div>
-      )}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+            className="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur"
+          >
+            <nav className="flex flex-col gap-1 px-4 py-4" aria-label="Mobile">
+              {navLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  className="py-2 text-slate-700 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400"
+                  onClick={() => setMobileOpen(false)}
+                >
+                  {link.label}
+                </a>
+              ))}
+              <div className="mt-4 flex flex-col gap-2">
+                <Button variant="ghost" fullWidth onClick={() => setMobileOpen(false)}>
+                  Log in
+                </Button>
+                <Button variant="primary" fullWidth onClick={() => setMobileOpen(false)}>
+                  Get eSIM
+                </Button>
+              </div>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.header>
   );
 }

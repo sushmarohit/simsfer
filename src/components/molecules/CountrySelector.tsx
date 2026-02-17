@@ -36,9 +36,11 @@ export function CountrySelector({
       {label && (
         <span className="mb-1.5 block text-sm font-medium text-slate-600 dark:text-slate-300">{label}</span>
       )}
-      <button
+      <motion.button
         type="button"
         onClick={() => setOpen((o) => !o)}
+        whileHover={{ scale: 1.01 }}
+        whileTap={{ scale: 0.99 }}
         className="flex w-full items-center justify-between rounded-xl border border-slate-300 bg-white dark:border-slate-600 dark:bg-slate-800/80 px-4 py-3 text-left transition-colors hover:border-cyan-500/50 focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
         aria-expanded={open}
         aria-haspopup="listbox"
@@ -54,20 +56,20 @@ export function CountrySelector({
             <span className="text-slate-500 dark:text-slate-400">{placeholder}</span>
           )}
         </span>
-        <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.2 }}>
+        <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ type: 'spring', stiffness: 300, damping: 25 }}>
           <ChevronDown className="h-5 w-5 text-slate-500 dark:text-slate-400" />
         </motion.span>
-      </button>
+      </motion.button>
       <AnimatePresence>
         {open && (
           <>
             <div className="fixed inset-0 z-10" aria-hidden onClick={() => setOpen(false)} />
             <motion.div
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.15 }}
-              className="absolute left-0 right-0 top-full z-20 mt-1 overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-600 dark:bg-slate-800 shadow-xl"
+              initial={{ opacity: 0, y: -12, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.98 }}
+              transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+              className="absolute left-0 right-0 top-full z-20 mt-1 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-800 shadow-xl"
             >
               <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-600 px-3 py-2">
                 <Search className="h-4 w-4 text-slate-500 dark:text-slate-400" />

@@ -33,11 +33,25 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
           className={classes}
           initial="rest"
           whileHover="hover"
+          whileTap="tap"
           variants={{
-            rest: { y: 0, boxShadow: '0 10px 40px -10px rgb(0 0 0 / 0.08)' },
-            hover: { y: -4, boxShadow: '0 20px 50px -12px rgb(0 0 0 / 0.15)' },
+            rest: {
+              y: 0,
+              scale: 1,
+              boxShadow: '0 10px 40px -10px rgb(0 0 0 / 0.08)',
+            },
+            hover: {
+              y: -8,
+              scale: 1.01,
+              boxShadow: '0 24px 60px -12px rgb(34 211 238 / 0.25)',
+              transition: { type: 'spring', stiffness: 400, damping: 30 },
+            },
+            tap: {
+              scale: 0.98,
+              transition: { duration: 0.1 },
+            },
           }}
-          transition={{ type: 'spring', stiffness: 300, damping: 25 }}
+          transition={{ type: 'spring', stiffness: 400, damping: 30 }}
           {...(restProps as HTMLMotionProps<'div'>)}
         >
           {children}

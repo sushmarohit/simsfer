@@ -30,7 +30,7 @@ const FEATURES = [
 
 export function WhySimsferSection() {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-80px' });
+  const inView = useInView(ref, { once: false, amount: 0.2, margin: '-80px' });
   const reducedMotion = useReducedMotion();
 
   return (
@@ -65,14 +65,30 @@ export function WhySimsferSection() {
           animate={inView ? 'visible' : 'hidden'}
           className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
         >
-          {FEATURES.map((f) => (
-            <motion.div key={f.title} variants={reducedMotion ? undefined : fadeInUp}>
+          {FEATURES.map((f, i) => (
+            <motion.div
+              key={f.title}
+              variants={reducedMotion ? undefined : fadeInUp}
+              whileHover={{ y: -4 }}
+              transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+            >
               <Card variant="elevated" hover padding="lg" className="h-full">
-                <div className="rounded-xl bg-cyan-100 p-3 w-fit">
-                  <f.icon className="h-6 w-6 text-cyan-600" aria-hidden />
-                </div>
-                <h3 className="mt-4 font-semibold text-slate-900">{f.title}</h3>
-                <p className="mt-2 text-sm text-slate-600">{f.description}</p>
+                <motion.div
+                  className="rounded-xl bg-cyan-100 dark:bg-cyan-500/20 p-3 w-fit"
+                  whileHover={{ rotate: [0, -10, 10, 0], scale: 1.1 }}
+                  transition={{ duration: 0.5 }}
+                >
+                  <motion.div
+                    animate={reducedMotion ? undefined : {
+                      y: [0, -3, 0],
+                      transition: { duration: 2, repeat: Infinity, delay: i * 0.2 },
+                    }}
+                  >
+                    <f.icon className="h-6 w-6 text-cyan-600 dark:text-cyan-400" aria-hidden />
+                  </motion.div>
+                </motion.div>
+                <h3 className="mt-4 font-semibold text-slate-900 dark:text-white">{f.title}</h3>
+                <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{f.description}</p>
               </Card>
             </motion.div>
           ))}

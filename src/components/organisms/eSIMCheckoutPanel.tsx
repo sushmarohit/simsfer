@@ -64,18 +64,24 @@ export function EsimCheckoutPanel() {
             {orderComplete ? (
               <motion.div
                 key="success"
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                className="rounded-xl border border-cyan-500/50 bg-cyan-500/10 p-6 text-center"
+                initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                className="rounded-xl border border-cyan-500/50 dark:border-cyan-500/50 bg-cyan-50 dark:bg-cyan-500/10 p-6 text-center"
               >
                 <motion.div
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-                  className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-cyan-500/30"
+                  initial={{ scale: 0, rotate: -180 }}
+                  animate={{ scale: 1, rotate: 0 }}
+                  transition={{ type: 'spring', stiffness: 500, damping: 25, delay: 0.1 }}
+                  className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-cyan-500/30 dark:bg-cyan-500/30"
                 >
-                  <CheckCircle className="h-8 w-8 text-cyan-400" aria-hidden />
+                  <motion.div
+                    animate={{ scale: [1, 1.2, 1] }}
+                    transition={{ duration: 0.6, delay: 0.3 }}
+                  >
+                    <CheckCircle className="h-8 w-8 text-cyan-500 dark:text-cyan-400" aria-hidden />
+                  </motion.div>
                 </motion.div>
                 <h3 className="mt-4 text-lg font-semibold text-slate-900 dark:text-white">Order confirmed!</h3>
                 <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
@@ -197,16 +203,38 @@ export function EsimCheckoutPanel() {
           </AnimatePresence>
         </>
       ) : (
-        <div className="rounded-xl border border-slate-200 dark:border-slate-600 border-dashed bg-slate-50 dark:bg-slate-800/40 p-8 text-center">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ type: 'spring', stiffness: 300, damping: 25 }}
+          className="rounded-xl border border-slate-200 dark:border-slate-600 border-dashed bg-slate-50 dark:bg-slate-800/40 p-8 text-center"
+        >
           <motion.div
-            animate={{ rotate: [0, 5, -5, 0] }}
-            transition={{ duration: 2, repeat: Infinity, repeatDelay: 1 }}
+            animate={{
+              rotate: [0, 5, -5, 0],
+              scale: [1, 1.1, 1],
+            }}
+            transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
           >
             <QrCode className="mx-auto h-12 w-12 text-slate-400 dark:text-slate-500" aria-hidden />
           </motion.div>
-          <p className="mt-4 text-slate-600 dark:text-slate-400">Select a plan from the left to continue</p>
-          <p className="mt-1 text-sm text-slate-500">Choose country and data plan to see price and checkout</p>
-        </div>
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="mt-4 text-slate-600 dark:text-slate-400"
+          >
+            Select a plan from the left to continue
+          </motion.p>
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
+            className="mt-1 text-sm text-slate-500"
+          >
+            Choose country and data plan to see price and checkout
+          </motion.p>
+        </motion.div>
       )}
     </Card>
   );

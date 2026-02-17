@@ -14,9 +14,32 @@ export function HeroSection() {
       className="relative overflow-hidden bg-gradient-to-br from-slate-100 via-cyan-50/50 to-slate-100 pt-28 pb-20 md:pt-36 md:pb-28 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900"
       aria-label="Buy eSIM — Stay connected worldwide"
     >
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(34,211,238,0.08),transparent)] dark:bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(34,211,238,0.15),transparent)] pointer-events-none" />
-      <div className="absolute right-0 top-1/4 h-96 w-96 rounded-full bg-cyan-400/20 dark:bg-cyan-500/10 blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 left-0 h-72 w-72 rounded-full bg-cyan-300/20 dark:bg-cyan-400/10 blur-3xl pointer-events-none" />
+      <motion.div
+        className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(34,211,238,0.08),transparent)] dark:bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(34,211,238,0.15),transparent)] pointer-events-none"
+        animate={reducedMotion ? undefined : {
+          opacity: [0.5, 1, 0.5],
+          scale: [1, 1.05, 1],
+          transition: { duration: 8, repeat: Infinity, ease: 'easeInOut' },
+        }}
+      />
+      <motion.div
+        className="absolute right-0 top-1/4 h-96 w-96 rounded-full bg-cyan-400/20 dark:bg-cyan-500/10 blur-3xl pointer-events-none"
+        animate={reducedMotion ? undefined : {
+          x: [0, 30, 0],
+          y: [0, -20, 0],
+          scale: [1, 1.1, 1],
+          transition: { duration: 10, repeat: Infinity, ease: 'easeInOut' },
+        }}
+      />
+      <motion.div
+        className="absolute bottom-1/4 left-0 h-72 w-72 rounded-full bg-cyan-300/20 dark:bg-cyan-400/10 blur-3xl pointer-events-none"
+        animate={reducedMotion ? undefined : {
+          x: [0, -20, 0],
+          y: [0, 30, 0],
+          scale: [1, 1.15, 1],
+          transition: { duration: 12, repeat: Infinity, ease: 'easeInOut' },
+        }}
+      />
       <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cpath d=\'M30 0L30 60M0 30L60 30\' stroke=\'rgba(34,211,238,0.06)\' stroke-width=\'1\' fill=\'none\'/%3E%3C/svg%3E')] dark:bg-[url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cpath d=\'M30 0L30 60M0 30L60 30\' stroke=\'rgba(34,211,238,0.03)\' stroke-width=\'1\' fill=\'none\'/%3E%3C/svg%3E')] pointer-events-none" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -47,9 +70,9 @@ export function HeroSection() {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
+          initial={{ opacity: 0, y: 60, scale: 0.95 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ type: 'spring', stiffness: 300, damping: 30, delay: 0.3 }}
           className="grid gap-8 lg:grid-cols-2 lg:gap-10 xl:max-w-6xl xl:mx-auto"
         >
           <div className="min-w-0">

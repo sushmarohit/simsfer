@@ -27,7 +27,7 @@ const STEPS = [
 
 export function HoweSIMWorksSection() {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-80px' });
+  const inView = useInView(ref, { once: false, amount: 0.2, margin: '-80px' });
   const reducedMotion = useReducedMotion();
 
   return (
@@ -68,9 +68,21 @@ export function HoweSIMWorksSection() {
               >
                 <motion.div
                   className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-800 border border-cyan-500/30 shadow-lg shadow-cyan-500/10"
-                  whileHover={reducedMotion ? undefined : { scale: 1.05 }}
+                  whileHover={reducedMotion ? undefined : { 
+                    scale: 1.1,
+                    rotate: [0, -5, 5, 0],
+                    boxShadow: '0 20px 40px -10px rgb(34 211 238 / 0.3)',
+                  }}
+                  transition={{ type: 'spring', stiffness: 400, damping: 20 }}
                 >
-                  <s.icon className="h-7 w-7 text-cyan-400" aria-hidden />
+                  <motion.div
+                    animate={reducedMotion ? undefined : {
+                      y: [0, -4, 0],
+                      transition: { duration: 2, repeat: Infinity, delay: s.step * 0.3 },
+                    }}
+                  >
+                    <s.icon className="h-7 w-7 text-cyan-400" aria-hidden />
+                  </motion.div>
                 </motion.div>
                 <span className="mt-4 text-sm font-semibold text-cyan-400">Step {s.step}</span>
                 <h3 className="mt-1 font-semibold text-white">{s.title}</h3>

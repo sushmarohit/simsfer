@@ -11,17 +11,21 @@ function PlanCard({ plan, selected, onSelect }: { plan: eSIMPlan; selected: bool
   return (
     <motion.div
       layout
-      className="cursor-pointer"
-      whileHover={{ y: -2 }}
-      transition={{ type: 'spring', stiffness: 300, damping: 25 }}
+      className="cursor-pointer mb-2"
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.95 }}
+      transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+      whileHover={{ y: -4 }}
+      whileTap={{ scale: 0.98 }}
     >
       <Card
         variant="flat"
-        padding="md"
-        className={`h-full border-2 transition-all ${
+        padding="sm"
+        className={`border-2 transition-all ${
           selected
             ? 'border-cyan-500 bg-cyan-50 dark:bg-cyan-500/10 shadow-lg shadow-cyan-500/20 dark:shadow-cyan-500/20'
-            : 'border-slate-200 bg-slate-50 hover:border-slate-300 dark:border-slate-700 dark:bg-slate-800/60 dark:hover:border-slate-600'
+            : 'border-slate-200 bg-slate-50 hover:border-cyan-400/50 dark:border-slate-700 dark:bg-slate-800/60 dark:hover:border-cyan-500/50'
         }`}
       >
         <button
@@ -29,31 +33,28 @@ function PlanCard({ plan, selected, onSelect }: { plan: eSIMPlan; selected: bool
           className="w-full text-left focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-slate-900 rounded-xl"
           onClick={onSelect}
         >
-          <div className="flex items-start justify-between gap-2">
-            <span className="text-lg font-semibold text-slate-900 dark:text-white">{plan.dataAmount}</span>
-            <div className="flex flex-wrap gap-1">
-              {plan.bestSeller && (
-                <span className="inline-flex items-center gap-0.5 rounded bg-amber-500/20 px-1.5 py-0.5 text-xs text-amber-300">
-                  <Award className="h-3 w-3" /> Best seller
-                </span>
-              )}
-              {plan.instantActivation && (
-                <span className="inline-flex items-center gap-0.5 rounded bg-cyan-500/20 px-1.5 py-0.5 text-xs text-cyan-300">
-                  <Zap className="h-3 w-3" /> Instant
-                </span>
-              )}
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-2">
+                <span className="text-base font-semibold text-slate-900 dark:text-white truncate">{plan.dataAmount}</span>
+                {plan.bestSeller && (
+                  <span className="inline-flex items-center gap-0.5 rounded bg-amber-500/20 px-1.5 py-0.5 text-xs text-amber-600 dark:text-amber-300 shrink-0">
+                    <Award className="h-3 w-3" />
+                  </span>
+                )}
+                {plan.instantActivation && (
+                  <span className="inline-flex items-center gap-0.5 rounded bg-cyan-500/20 px-1.5 py-0.5 text-xs text-cyan-600 dark:text-cyan-300 shrink-0">
+                    <Zap className="h-3 w-3" />
+                  </span>
+                )}
+              </div>
+              <div className="mt-1 flex items-baseline gap-1">
+                <span className="text-xl font-bold text-cyan-600 dark:text-cyan-400">${plan.price.toFixed(2)}</span>
+                <span className="text-xs text-slate-500">{plan.currency}</span>
+                <span className="ml-auto text-xs text-slate-500">{plan.validityDays}d</span>
+              </div>
             </div>
           </div>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{plan.validityDays} days validity</p>
-          <div className="mt-3 flex items-baseline gap-1">
-            <span className="text-2xl font-bold text-cyan-600 dark:text-cyan-400">${plan.price.toFixed(2)}</span>
-            <span className="text-sm text-slate-500">{plan.currency}</span>
-          </div>
-          {plan.networkProviders.length > 0 && (
-            <p className="mt-2 text-xs text-slate-500">
-              {plan.networkProviders.slice(0, 2).join(', ')}
-            </p>
-          )}
         </button>
       </Card>
     </motion.div>
@@ -162,18 +163,20 @@ export function PlanDiscoveryPanel() {
         </select>
       </div>
 
-      <div className="grid gap-3 max-h-[320px] overflow-auto pr-1">
+      <div className="max-h-[320px] overflow-y-auto overflow-x-hidden">
         {filteredAndSortedPlans.length === 0 ? (
           <p className="py-8 text-center text-slate-500 dark:text-slate-500">Select a country or region to see plans</p>
         ) : (
-          filteredAndSortedPlans.map((plan) => (
+          <div className="space-y-2 pr-2">
+            {filteredAndSortedPlans.map((plan) => (
               <PlanCard
                 key={plan.id}
                 plan={plan}
                 selected={selectedPlan?.id === plan.id}
                 onSelect={() => setSelectedPlan(selectedPlan?.id === plan.id ? null : plan)}
               />
-            ))
+            ))}
+          </div>
         )}
       </div>
     </Card>

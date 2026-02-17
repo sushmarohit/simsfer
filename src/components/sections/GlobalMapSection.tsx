@@ -1,11 +1,11 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
-import { smoothTransition } from '../../styles/motion';
+import { smoothTransition, springTransition } from '../../styles/motion';
 
 export function GlobalMapSection() {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-80px' });
+  const inView = useInView(ref, { once: false, amount: 0.2, margin: '-80px' });
   const reducedMotion = useReducedMotion();
 
   return (
@@ -18,7 +18,7 @@ export function GlobalMapSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 24 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
           transition={smoothTransition}
           className="text-center mb-14"
         >
@@ -29,11 +29,15 @@ export function GlobalMapSection() {
         </motion.div>
 
         <motion.div
-          initial={reducedMotion ? false : { opacity: 0, scale: 0.98 }}
-          animate={inView ? { opacity: 1, scale: 1 } : {}}
-          transition={{ ...smoothTransition, delay: 0.1 }}
-          className="relative mx-auto max-w-4xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card"
-          whileHover={reducedMotion ? undefined : { boxShadow: '0 25px 50px -12px rgb(34 211 238 / 0.15)' }}
+          initial={reducedMotion ? false : { opacity: 0, scale: 0.95, y: 40 }}
+          animate={inView ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.95, y: 40 }}
+          transition={springTransition}
+          className="relative mx-auto max-w-4xl overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-card"
+          whileHover={reducedMotion ? undefined : {
+            scale: 1.02,
+            boxShadow: '0 30px 60px -15px rgb(34 211 238 / 0.25)',
+            transition: springTransition,
+          }}
         >
           <div
             className="aspect-[2/1] w-full bg-gradient-to-br from-primary-50 via-slate-50 to-teal-50"
@@ -69,18 +73,53 @@ export function GlobalMapSection() {
                 stroke="rgba(99, 102, 241, 0.3)"
                 strokeWidth="1.5"
               />
-              <circle cx="400" cy="200" r="8" fill="rgb(26, 135, 245)" opacity="0.8" />
-              <circle cx="180" cy="220" r="6" fill="rgb(20, 184, 166)" opacity="0.8" />
-              <circle cx="520" cy="300" r="6" fill="rgb(99, 102, 241)" opacity="0.8" />
+              <motion.circle
+                cx="400"
+                cy="200"
+                r="8"
+                fill="rgb(34, 211, 238)"
+                opacity="0.8"
+                animate={reducedMotion ? undefined : {
+                  r: [8, 12, 8],
+                  opacity: [0.8, 1, 0.8],
+                  transition: { duration: 2, repeat: Infinity, ease: 'easeInOut' },
+                }}
+              />
+              <motion.circle
+                cx="180"
+                cy="220"
+                r="6"
+                fill="rgb(20, 184, 166)"
+                opacity="0.8"
+                animate={reducedMotion ? undefined : {
+                  r: [6, 10, 6],
+                  opacity: [0.8, 1, 0.8],
+                  transition: { duration: 2.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 },
+                }}
+              />
+              <motion.circle
+                cx="520"
+                cy="300"
+                r="6"
+                fill="rgb(99, 102, 241)"
+                opacity="0.8"
+                animate={reducedMotion ? undefined : {
+                  r: [6, 10, 6],
+                  opacity: [0.8, 1, 0.8],
+                  transition: { duration: 2.2, repeat: Infinity, ease: 'easeInOut', delay: 1 },
+                }}
+              />
             </svg>
           </div>
           <div className="absolute bottom-0 left-0 right-0 flex flex-wrap items-end justify-between gap-4 bg-gradient-to-t from-black/50 to-transparent p-6 text-white">
-            <img
-              src="/simsfer1.jpeg"
+            <motion.img
+              src="/logos/logo.svg"
               alt="Simsfer"
               className="h-7 w-auto brightness-0 invert opacity-95"
               width={120}
               height={28}
+              whileHover={{ scale: 1.1 }}
+              transition={{ type: 'spring', stiffness: 400, damping: 20 }}
             />
             <p className="text-sm font-medium">150+ countries · 50+ currencies · One account</p>
           </div>

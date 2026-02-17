@@ -15,7 +15,7 @@ const DEVICES = [
 
 export function DeviceCompatibilitySection() {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-80px' });
+  const inView = useInView(ref, { once: false, amount: 0.2, margin: '-80px' });
   const reducedMotion = useReducedMotion();
 
   return (
@@ -52,17 +52,40 @@ export function DeviceCompatibilitySection() {
         >
           <Card variant="flat" padding="lg" className="border-slate-600 bg-slate-800/80">
             <div className="flex items-start gap-4">
-              <div className="rounded-xl bg-cyan-500/20 p-3">
-                <Smartphone className="h-8 w-8 text-cyan-400" aria-hidden />
-              </div>
+              <motion.div
+                className="rounded-xl bg-cyan-500/20 p-3"
+                whileHover={{ scale: 1.1, rotate: [0, -5, 5, 0] }}
+                transition={{ duration: 0.5 }}
+              >
+                <motion.div
+                  animate={reducedMotion ? undefined : {
+                    y: [0, -4, 0],
+                    transition: { duration: 2, repeat: Infinity, ease: 'easeInOut' },
+                  }}
+                >
+                  <Smartphone className="h-8 w-8 text-cyan-400" aria-hidden />
+                </motion.div>
+              </motion.div>
               <div className="flex-1">
                 <h3 className="font-semibold text-white">Supported devices</h3>
                 <ul className="mt-3 space-y-2">
-                  {DEVICES.map((d) => (
-                    <li key={d} className="flex items-center gap-2 text-sm text-slate-300">
-                      <CheckCircle className="h-4 w-4 shrink-0 text-cyan-400" aria-hidden />
+                  {DEVICES.map((d, i) => (
+                    <motion.li
+                      key={d}
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
+                      transition={{ delay: 0.1 + i * 0.1 }}
+                      className="flex items-center gap-2 text-sm text-slate-300"
+                    >
+                      <motion.div
+                        initial={{ scale: 0 }}
+                        animate={inView ? { scale: 1 } : { scale: 0 }}
+                        transition={{ delay: 0.15 + i * 0.1, type: 'spring', stiffness: 500 }}
+                      >
+                        <CheckCircle className="h-4 w-4 shrink-0 text-cyan-400" aria-hidden />
+                      </motion.div>
                       {d}
-                    </li>
+                    </motion.li>
                   ))}
                 </ul>
               </div>
